@@ -61,8 +61,9 @@ function tampilkanKeranjang() {
     daftar.appendChild(li);
   }
 
-  const r = hitungRincianBrowser(keranjang);
+  const r = hitungRincianBrowser(keranjang, document.getElementById("mahasiswa").checked);
   document.getElementById("subtotal").textContent = formatRupiah(r.subtotal);
+  document.getElementById("diskon").textContent = formatRupiah(r.diskon);
   document.getElementById("pajak").textContent = formatRupiah(r.pajak);
   document.getElementById("biaya-layanan").textContent = formatRupiah(r.biaya_layanan);
   document.getElementById("total").textContent = formatRupiah(r.total);
@@ -73,13 +74,15 @@ async function kirimPesanan() {
   error.textContent = "";
 
   const nama = document.getElementById("nama-pembeli").value;
-  const r = hitungRincianBrowser(keranjang);
+  const mahasiswa = document.getElementById("mahasiswa").checked;
+  const r = hitungRincianBrowser(keranjang, mahasiswa);
 
   const res = await fetch("/api/pesanan", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       nama_pembeli: nama,
+      mahasiswa,
       items: keranjang.map((i) => ({ id: i.id, jumlah: i.jumlah })),
       total: r.total,
     }),
@@ -94,6 +97,7 @@ async function kirimPesanan() {
 }
 
 document.getElementById("btn-pesan").addEventListener("click", kirimPesanan);
+document.getElementById("mahasiswa").addEventListener("change", tampilkanKeranjang);
 muatInfo();
 muatMenu();
 tampilkanKeranjang();

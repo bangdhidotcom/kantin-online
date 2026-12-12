@@ -22,8 +22,15 @@
       <h2>Keranjang</h2>
       <ul id="isi-keranjang"><li class="kosong">Belum ada pesanan.</li></ul>
 
+      <label class="pilihan-mahasiswa" for="mahasiswa">
+        <input type="checkbox" id="mahasiswa" aria-describedby="aturan-diskon" />
+        Saya mahasiswa UMM
+      </label>
+      <p id="aturan-diskon" class="aturan-diskon">Diskon 10% dari subtotal, maksimal Rp10.000 per pesanan.</p>
+
       <table class="rincian">
         <tr><td>Subtotal</td><td id="subtotal">Rp0</td></tr>
+        <tr><td>Diskon mahasiswa</td><td id="diskon">Rp0</td></tr>
         <tr><td>Pajak (10%)</td><td id="pajak">Rp0</td></tr>
         <tr><td>Biaya layanan</td><td id="biaya-layanan">Rp0</td></tr>
         <tr class="total"><td>Total</td><td id="total">Rp0</td></tr>
@@ -33,7 +40,7 @@
       <input id="nama-pembeli" type="text" placeholder="Tulis namamu" />
 
       <button id="btn-pesan">Pesan Sekarang</button>
-      <p id="pesan-error" class="error"></p>
+      <p id="pesan-error" class="error" role="alert"></p>
     </aside>
   </main>
 

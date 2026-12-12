@@ -7,6 +7,7 @@ Fitur yang sudah ada:
 - Halaman menu dan keranjang (`/`)
 - Struk pesanan (`/struk.html?id=...`)
 - Laporan penjual (`/laporan.html`)
+- Diskon mahasiswa UMM 10% (maksimal Rp10.000), tercatat di keranjang, struk, dan laporan
 
 ---
 
@@ -61,9 +62,33 @@ Perhitungan harga ada di **dua tempat**:
 Urutan perhitungan:
 
 1. **Subtotal** = jumlah (harga × jumlah) semua item
-2. **Pajak** = 10% × subtotal, dibulatkan ke rupiah terdekat
-3. **Biaya layanan** = Rp2.000 per pesanan
-4. **Total** = subtotal + pajak + biaya layanan
+2. **Diskon** = jika checkbox "Saya mahasiswa UMM" dicentang, 10% × subtotal dibulatkan ke bawah ke rupiah, maksimal Rp10.000. Jika tidak dicentang, Rp0.
+3. **Pajak** = 10% × (subtotal - diskon), dibulatkan ke rupiah terdekat
+4. **Biaya layanan** = Rp2.000 per pesanan, tidak didiskon
+5. **Total** = subtotal - diskon + pajak + biaya layanan
+
+Keranjang kosong menampilkan seluruh rincian Rp0. Server menolak pesanan kosong dan tetap menghitung harga dari menu server, bukan harga atau diskon kiriman browser.
+
+### Kontrak Modul 2
+
+- Checkbox: `id="mahasiswa"`; nilai diskon keranjang: `id="diskon"`.
+- Browser mengirim `mahasiswa` berupa boolean `true` atau `false` ke `POST /api/pesanan`.
+- Untuk kompatibilitas, permintaan lama tanpa `mahasiswa` dianggap `false`. Nilai non-boolean ditolak.
+- Data pesanan menyimpan `mahasiswa` dan `diskon` (angka); struk menampilkan `id="struk-diskon"`.
+- `GET /api/laporan` mengembalikan `total_diskon` (angka). Pendapatan, pajak, dan diskon dijumlah dari nilai pesanan tersimpan agar sama dengan struk.
+- ID elemen dan nama field lama tetap dipertahankan.
+
+### Cek sesuai contoh modul
+
+| Pesanan | Mahasiswa | Subtotal | Diskon | Pajak | Layanan | Total |
+|---|---|---:|---:|---:|---:|---:|
+| 2 Nasi Goreng | Tidak | Rp30.000 | Rp0 | Rp3.000 | Rp2.000 | Rp35.000 |
+| Bakso Malang + Kopi Susu | Ya | Rp26.000 | Rp2.600 | Rp2.340 | Rp2.000 | Rp27.740 |
+| 8 Ayam Geprek | Ya | Rp136.000 | Rp10.000 | Rp12.600 | Rp2.000 | Rp140.600 |
+
+Jika ketiga pesanan tersebut dibuat pada server yang baru dijalankan, laporan seharusnya berisi 3 pesanan, pendapatan Rp203.340, total pajak Rp17.940, dan total diskon Rp12.600.
+
+Jalankan pengujian otomatis dengan `npm test` (PowerShell: `npm.cmd test`).
 
 ---
 
@@ -81,8 +106,8 @@ Lalu buka `http://localhost:3000`.
 Pengguna Windows (PowerShell):
 
 ```powershell
-npm install
-$env:NAMA_KANTIN="Kantin Budi"; npm start
+npm.cmd install
+$env:NAMA_KANTIN="Kantin Budi"; npm.cmd start
 ```
 
 ---

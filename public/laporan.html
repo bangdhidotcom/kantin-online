@@ -27,6 +27,7 @@
       document.getElementById("laporan").innerHTML = `
         <table class="rincian">
           <tr><td>Jumlah pesanan</td><td id="lap-jumlah">${l.jumlah_pesanan}</td></tr>
+          <tr><td>Total diskon</td><td id="lap-diskon">${formatRupiah(l.total_diskon)}</td></tr>
           <tr><td>Total pajak</td><td id="lap-pajak">${formatRupiah(l.total_pajak)}</td></tr>
           <tr class="total"><td>Pendapatan</td><td id="lap-pendapatan">${formatRupiah(l.pendapatan)}</td></tr>
         </table>
