@@ -1,0 +1,58 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f6f4ef;
+  color: #222;
+}
+header {
+  background: #1f6f50;
+  color: #fff;
+  padding: 16px 24px;
+}
+header h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header a { color: #d9f2e6; }
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+.grid-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+}
+.item-menu, .kartu {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.kartu { align-self: start; }
+main.kartu { max-width: 520px; margin: 24px auto; }
+.item-menu h3 { margin: 6px 0; font-size: 1.05rem; }
+.item-menu p { margin: 0 0 10px; color: #1f6f50; font-weight: 600; }
+.kategori { font-size: .75rem; color: #888; text-transform: uppercase; }
+button {
+  background: #1f6f50; color: #fff; border: 0; border-radius: 8px;
+  padding: 8px 12px; cursor: pointer; font-size: .95rem;
+}
+button:hover { background: #18573f; }
+.btn-kurang { background: #ddd; color: #333; padding: 2px 8px; margin-left: 6px; }
+#btn-pesan { width: 100%; margin-top: 12px; padding: 12px; }
+#isi-keranjang { list-style: none; padding: 0; margin: 0 0 12px; }
+#isi-keranjang li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #eee; }
+.kosong { color: #999; }
+.rincian { width: 100%; border-collapse: collapse; margin: 8px 0 14px; }
+.rincian td { padding: 4px 0; }
+.rincian td:last-child { text-align: right; }
+.rincian .total td { font-weight: 700; font-size: 1.1rem; border-top: 1px solid #ccc; padding-top: 8px; }
+.rincian .garis td { border-top: 1px dashed #ccc; }
+input[type="text"] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 8px; margin-top: 4px; }
+label { display: block; margin-top: 8px; font-size: .9rem; }
+.error { color: #c0392b; font-size: .9rem; min-height: 1em; }
+.terima-kasih { text-align: center; color: #1f6f50; }

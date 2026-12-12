@@ -1,0 +1,15 @@
+{
+  "name": "kantin-online",
+  "version": "1.0.0",
+  "description": "Aplikasi pemesanan makanan kantin sederhana - Workshop Vibe Coding to Live",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

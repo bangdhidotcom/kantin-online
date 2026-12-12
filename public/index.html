@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kantin Online</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1 id="nama-kantin">Kantin Online</h1>
+    <nav><a href="/">Menu</a> · <a href="/laporan.html">Laporan Penjual</a></nav>
+  </header>
+
+  <main class="layout">
+    <section>
+      <h2>Menu Hari Ini</h2>
+      <div id="daftar-menu" class="grid-menu">Memuat menu...</div>
+    </section>
+
+    <aside class="kartu">
+      <h2>Keranjang</h2>
+      <ul id="isi-keranjang"><li class="kosong">Belum ada pesanan.</li></ul>
+
+      <table class="rincian">
+        <tr><td>Subtotal</td><td id="subtotal">Rp0</td></tr>
+        <tr><td>Pajak (10%)</td><td id="pajak">Rp0</td></tr>
+        <tr><td>Biaya layanan</td><td id="biaya-layanan">Rp0</td></tr>
+        <tr class="total"><td>Total</td><td id="total">Rp0</td></tr>
+      </table>
+
+      <label for="nama-pembeli">Nama pembeli</label>
+      <input id="nama-pembeli" type="text" placeholder="Tulis namamu" />
+
+      <button id="btn-pesan">Pesan Sekarang</button>
+      <p id="pesan-error" class="error"></p>
+    </aside>
+  </main>
+
+  <script src="/js/harga.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

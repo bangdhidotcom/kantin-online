@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Penjual</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Laporan Penjual</h1>
+    <nav><a href="/">← Kembali ke menu</a></nav>
+  </header>
+
+  <main class="kartu" id="laporan">Memuat laporan...</main>
+
+  <script src="/js/harga.js"></script>
+  <script>
+    async function muatLaporan() {
+      const res = await fetch("/api/laporan");
+      const l = await res.json();
+
+      const terjual = Object.entries(l.terjual)
+        .map(([nama, jml]) => `<li>${nama}: ${jml} porsi</li>`)
+        .join("") || "<li>Belum ada penjualan.</li>";
+
+      document.getElementById("laporan").innerHTML = `
+        <table class="rincian">
+          <tr><td>Jumlah pesanan</td><td id="lap-jumlah">${l.jumlah_pesanan}</td></tr>
+          <tr><td>Total pajak</td><td id="lap-pajak">${formatRupiah(l.total_pajak)}</td></tr>
+          <tr class="total"><td>Pendapatan</td><td id="lap-pendapatan">${formatRupiah(l.pendapatan)}</td></tr>
+        </table>
+        <h3>Menu terjual</h3>
+        <ul>${terjual}</ul>
+      `;
+    }
+    muatLaporan();
+  </script>
+</body>
+</html>

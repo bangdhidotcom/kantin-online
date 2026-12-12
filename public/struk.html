@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Struk Pesanan</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Struk Pesanan</h1>
+    <nav><a href="/">← Kembali ke menu</a></nav>
+  </header>
+
+  <main class="kartu struk" id="struk">Memuat struk...</main>
+
+  <script src="/js/harga.js"></script>
+  <script>
+    async function muatStruk() {
+      const id = new URLSearchParams(location.search).get("id");
+      const wadah = document.getElementById("struk");
+      const res = await fetch(`/api/pesanan/${id}`);
+      if (!res.ok) {
+        wadah.textContent = "Pesanan tidak ditemukan.";
+        return;
+      }
+      const p = await res.json();
+
+      const baris = p.items
+        .map((i) => `<tr><td>${i.jumlah}× ${i.nama}</td><td>${formatRupiah(i.harga * i.jumlah)}</td></tr>`)
+        .join("");
+
+      wadah.innerHTML = `
+        <p>No. pesanan: <strong id="struk-id">#${p.id}</strong></p>
+        <p>Pembeli: <strong>${p.nama_pembeli}</strong></p>
+        <table class="rincian">
+          ${baris}
+          <tr class="garis"><td>Subtotal</td><td id="struk-subtotal">${formatRupiah(p.subtotal)}</td></tr>
+          <tr><td>Pajak (10%)</td><td id="struk-pajak">${formatRupiah(p.pajak)}</td></tr>
+          <tr><td>Biaya layanan</td><td id="struk-biaya-layanan">${formatRupiah(p.biaya_layanan)}</td></tr>
+          <tr class="total"><td>Total</td><td id="struk-total">${formatRupiah(p.total)}</td></tr>
+        </table>
+        <p class="terima-kasih">Terima kasih sudah memesan!</p>
+      `;
+    }
+    muatStruk();
+  </script>
+</body>
+</html>
